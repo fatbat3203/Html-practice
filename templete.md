@@ -28,3 +28,6 @@ git add .
 git commit -m "."
 git push
 
+#4. 외부 파일 사용
+이미지나 오디오 동영상 같은거 -> public/source폴더에 전부 담을 예정
+태그에서 실제로 사용시 그냥 "/source/~~.jpg"의 형태로 작성하면 됨
