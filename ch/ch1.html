@@ -119,6 +119,7 @@
     <p class="subtitle">HTML5로 작성된 문서의 기본적인 구조 파악</p>
 </div>
 
+
 <details> <summary>1. HTML5 파일의 기본 구조</summary>
     <div class="note-content">
         <pre>
@@ -130,22 +131,181 @@
     &lt;/body&gt;
 &lt;/html&gt;
         </pre>
-        <p>1. &lt;!DOCTYPE html&gt;: 이 문서가 html5로 작성됨<br>
-           2. &lt;html&gt;: 실제 문서<br>
-           3. &lt;head&gt;: 문서 제목, js코드/css스타일 정의, 메타 데이터 정의<br>
-           4. &lt;body&gt;: 문서 본문 텍스트, js 코드 등<br>
+        <p>
+            <ul>
+                <li>&lt;!DOCTYPE html&gt;: 이 문서가 html5로 작성됨</li>
+                <li>&lt;html&gt;: 실제 문서</li>
+                <li>&lt;head&gt;: 문서 제목, js코드/css스타일 정의, 메타 데이터 정의</li>
+                <li>&lt;body&gt;: 문서 본문 텍스트, js 코드 등</li>
+            </ul>
         </p>
     </div>
 </details>
 
-<details>
-    <summary>2. 주요 소스 코드 예시</summary>
+<details> <summary>2. HTML5 태그 구성</summary>
     <div class="note-content">
-        <p>실제 구현했던 소스코드가 있다면 아래 <code>pre</code> 태그 안에 깔끔하게 박제해 두세요.</p>
-
         <pre>
-// 예시 코드 (여기에 줄바꿈과 들여쓰기를 그대로 유지하며 타이핑)
-function helloWorld() {
-    console.log("Hello, Web Programming!");
-}
+&lt;img src="heart.jpg" width="100" height="50" alt="사랑합니다."&gt;
         </pre>
+        <p>
+            <ul>
+                <li>태그는 항상 꺽새(&lt;, &gt;)로 구성</li>
+                <li>태그의 첫번째 요소는 항상 태그이름(img)</li>
+                <li>태그이름 이후의 모든 요소들은 태그의 속성들을 나열(src, width, height 등)</li>
+                <li>속성은 '속성이름="속성값"'의 형태로 구성(src="heart.jpg")</li>
+                <li>태그는 시작 태그, 종료 태그로 구성, 시작태그에 속성값을 부여</li>
+                <li>종료 태그는 &lt;/태그이름&gt;로 사용, 하지만 종료 태그를 사용하지 않는 태그도 있음.(&lt;/title&gt;)</li>
+                <li>태그, 속성은 대소문자 구분 x</li>
+                <li>속성 값에 공백 사용x (width="  100")</li>
+            </ul>
+        </p>
+    </div>
+</details>
+
+<details> <summary>3. 기본 태그들</summary>
+    <div class="note-content">
+        <p>
+            1. &lt;title&gt;: 웹 페이지 최상단 탭 이름 설정 태그<br>
+            -> &lt;head&gt;태그 내에서만 사용
+            <pre>
+&lt;title&gt;타이틀 내용&lt;/title&gt;
+            </pre>
+        </p>
+        <p>
+            2. &lt;h1&gt;~&lt;h6&gt;: 문단 제목으로 사용하는 태그<br>
+            ->숫자가 커질수록 크기가 줄어들고 중요도가 낮아짐
+            <pre>
+<h1>&lt;h1&gt;</h1>
+<h2>&lt;h2&gt;</h2>
+<h3>&lt;h3&gt;</h3>
+<h4>&lt;h4&gt;</h4>
+<h5>&lt;h5&gt;</h5>
+<h6>&lt;h6&gt;</h6>
+            </pre>
+        </p>
+        <p>
+            3. title속성(1번의 <code>title 태그</code>와는 다름)<br>
+            -> 그 태그의 텍스트에 마우스를 올리면 툴팁이 출력
+            <pre>
+ex) &lt;h6 title="툴팁으로 출력될 텍스트"&gt;
+    태그로 출력될 텍스트
+    &lt;/h6&gt;
+출력결과
+<h6 title="툴팁으로 출력되는 텍스트">
+    태그로 출력되는 텍스트
+</h6>
+            </pre>
+        </p>
+            4. &lt;p&gt;: 단락 구분용 태그(이 태그 내에서 작성된 텍스트는 한 단락으로 묶임)
+            <pre>
+ex) &lt;p&gt;
+    텍스트
+    &lt;/p&gt;
+            </pre>
+        </p>
+        <p>
+            5. &lt;hr&gt;: 가로 수평선 출력(종료태그가 필요x)
+            <hr>
+        </p>
+        <p>
+            6. &lt;br&gt;: 다음줄로 넘어가기(enter)
+            <pre>
+ex) 안녕하세요 &lt;br&gt; hello
+
+출력결과
+안녕하세요<br>hello
+            </pre>
+        </p>
+        <p>
+            7. 문자, 기호, 심볼등의 입력<br>
+            다양한 문자들과 기호들은 html에서 사용시<br>
+            '&엔티티;' or '&#코드값'의 형태로 사용가능
+            <pre>
+ex) '&lt;' 사용시 &amp;lt; or &amp;#60;
+            </pre>
+        </p>
+        <p>
+            8. &lt;pre&gt;: 개발자가 작성한 형식 그대로 출력(탭이나 스페이스바, 엔터등도 가능)<br>
+        </p>
+        <p>
+            9. 기타 텍스트 서식 변경
+            <pre>
+<b>&lt;b&gt;</b> <strong>&lt;strong&gt;</strong> <em>&lt;em&gt;</em> <i>&lt;i&gt;</i>
+<small>&lt;small&gt;</small> <del>&lt;del&gt;</del> <ins>&lt;ins&gt;</ins> <sup>&lt;sup&gt;</sup>
+<sub>&lt;sub&gt;</sub> <mark>&lt;mark&gt;</mark>
+            </pre>
+        </p>
+    </div>
+</details>
+
+<details> <summary>4.블록, 인라인 태그</summary>
+    <div class="note-content">
+        <p>
+            html의 태그는 블록 태그, 인라인 태그로 나뉜다.<br><br>
+
+            블록 태그: 블록 단위로 사용되는 태그 ex) &lt;div&gt;<br>
+            -> 태그 사용시 항상 새 라인에서 시작하여 출력<br>
+            -> 한 라인을 독점해서 사용<br><br>
+
+            인라인 태그: 블록내 일부인 인라인 단위로 사용되는 태그 ex)&lt;span&gt;<br>
+        </p>
+    </div>
+</details>
+
+<details> <summary>5.메타 태그</summary>
+    <div class="note-content">
+        <p>
+            메타 데이터: 데이터의 정보를 담은 데이터<br>
+            ex)사진 -> 사진을 찍은 날짜, 장소 등<br>
+            메타 태그: 메타 데이터를 작성하기 위한 태그<br>
+            -> &lt;head&gt;태그내에 작성
+        </p>
+        <p>
+            &lt;base&gt;: 웹페이지내에서 사용되는 상대경로의 기준 주소 작성 태그
+            <pre>
+ex) &lt;base href="https://www.naver.com"&gt;
+            </pre>
+        </p>
+        <p>
+            &lt;link&gt;: 외부 자원(파일) 연결을 위한 태그<br>
+            ex) 외부 웹사이트에서 만들어진 css 스타일 시트
+        </p>
+        <p>
+            &lt;meta&gt;: 그외 다양한 메타 데이터 작성 태그<br>
+            ex) 웹 페이지 저작자, 문자 인코딩 방식 등
+            <pre>
+&lt;meta name="author" content="황기태"^&gt;<br>
+            </pre>
+            <ins><strong>if charset 속성 사용시 문자코드 지정(utf-8)</strong></ins>
+            <pre>
+ex) &lt;meta charset="utf-8"&gt;
+            </pre>
+        </p>
+    </div>
+</details>
+
+<details> <summary>6.이미지, 동영상, 오디오</summary>
+    <div class="note-content">
+        <p>
+            &lt;img&gt;: 이미지 삽입 태그<br>
+            -> src속성값에 이미지파일의 주소 설정
+            <ul>
+                <li>src: 이미지 파일의 주소(url), 필수 속성</li>
+                <li>alt: 모종의 사유로 이미지 출력이 불가할때 대체로 출력될 문자열, 필수 속성</li>
+                <li>width: 출력 너비수(생략시 원본대로)</li>
+                <li>height: 출력 높이수(생략시 원본대로)</li>
+            </ul>
+            <pre>
+&lt;img src="/source/거미집.webp" width="100" height="100" alt="대체 텍스트"&gt;
+
+<img src="/source/거미집.webp" width="100" height="100" alt="대체 텍스트">
+            </pre>
+        </p>
+    </div>
+</details>
+
+<details> <summary>7. 리스트</summary>
+    <div class="note-content">
+
+    </div>
+</details>
