@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Chapter 루틴 템플릿</title>
+    <style>
+        /* [1] 페이지 기본 스타일 (대시보드 내부용) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 30px;
+            background-color: #ffffff; /* 프레임 내부는 깔끔하게 흰색 바탕 */
+            color: #333;
+        }
+
+        /* [2] 챕터 타이틀 스타일 */
+        .page-header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+        .page-header h1 {
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+            font-size: 1.8rem;
+        }
+        .page-header .subtitle {
+            color: #7f8c8d;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* [3] 핵심 요약 정리용 아코디언 (details/summary) */
+        details {
+            background-color: #f8fafc;
+            margin-bottom: 15px;
+            padding: 15px 20px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            transition: background-color 0.2s ease;
+        }
+        details[open] {
+            background-color: #ffffff;
+            border-color: #3498db;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        summary {
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #2c3e50;
+            outline: none;
+        }
+        summary:hover {
+            color: #3498db;
+        }
+
+        /* [4] 아코디언 내부 본문 영역 */
+        .note-content {
+            margin-top: 15px;
+            padding: 15px;
+            border-top: 1px dashed #e2e8f0;
+        }
+
+        /* [5] 개발 노트용 공통 컴포넌트 스타일 */
+
+        /* 텍스트 강조 박스 */
+        .info-box {
+            background-color: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        /* 코드 블록 스타일 */
+        pre {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 15px 0;
+        }
+        code {
+            background-color: #fee9ee;
+            color: #d63384;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        /* 실습 데모 구역 (인라인 블록 및 마진 활용) */
+        .demo-sandbox {
+            background-color: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        .demo-title {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #64748b;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-header">
+    <h1>💡 해당 챕터의 대제목을 적으세요</h1>
+    <p class="subtitle">이 장에서 학습한 핵심 개념과 실습 코드를 정리합니다.</p>
+</div>
+
+<details open> <summary>1. 핵심 개념 핵심 요약</summary>
+    <div class="note-content">
+        <p>여기에 공부한 이론 내용을 정직하게 타이핑하세요. 중요한 단어는 <code>code 태그</code>로 감싸면 강조됩니다.</p>
+
+        <div class="info-box">
+            <strong>📌 반드시 기억할 포인트:</strong><br>
+            여기에 잊어버리면 안 되는 핵심 팁이나 주의사항을 정리해 두세요.
+        </div>
+    </div>
+</details>
+
+<details>
+    <summary>2. 주요 소스 코드 예시</summary>
+    <div class="note-content">
+        <p>실제 구현했던 소스코드가 있다면 아래 <code>pre</code> 태그 안에 깔끔하게 박제해 두세요.</p>
+
+        <pre>
+// 예시 코드 (여기에 줄바꿈과 들여쓰기를 그대로 유지하며 타이핑)
+function helloWorld() {
+    console.log("Hello, Web Programming!");
+}
+</pre>
