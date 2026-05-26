@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>Chapter 루틴 템플릿</title>
+    <title>Chapter 3 - 폼(Form) 만들기</title>
     <style>
         /* [1] 페이지 기본 스타일 (대시보드 내부용) */
         body {
@@ -115,29 +115,370 @@
 <body>
 
 <div class="page-header">
-    <h1>💡 해당 챕터의 대제목을 적으세요</h1>
-    <p class="subtitle">이 장에서 학습한 핵심 개념과 실습 코드를 정리합니다.</p>
+    <h1>HTML5 폼(Form) 만들기</h1>
+    <p class="subtitle">웹 페이지에서 사용자 입력을 받기 위한 폼 태그 및 요소 학습</p>
 </div>
 
-<details open> <summary>1. 핵심 개념 핵심 요약</summary>
+<details> <summary>1. 폼(Form)의 개념</summary>
     <div class="note-content">
-        <p>여기에 공부한 이론 내용을 정직하게 타이핑하세요. 중요한 단어는 <code>code 태그</code>로 감싸면 강조됩니다.</p>
-
+        <p>
+            웹 페이지에서 <strong>사용자로부터 입력을 받기 위한 영역</strong>입니다.<br>
+            예시: 로그인, 회원 가입, 검색창, 글쓰기 등
+        </p>
         <div class="info-box">
-            <strong>📌 반드시 기억할 포인트:</strong><br>
-            여기에 잊어버리면 안 되는 핵심 팁이나 주의사항을 정리해 두세요.
+            폼은 항상 <code>&lt;form&gt;</code> 태그를 사용하여 영역을 생성하며, 사용자가 입력한 데이터는 웹 서버로 전송되어 처리됩니다.
         </div>
     </div>
 </details>
 
-<details>
-    <summary>2. 주요 소스 코드 예시</summary>
+<details> <summary>2. &lt;form&gt; 태그의 핵심 속성</summary>
     <div class="note-content">
-        <p>실제 구현했던 소스코드가 있다면 아래 <code>pre</code> 태그 안에 깔끔하게 박제해 두세요.</p>
-
+        <ul>
+            <li><strong>action</strong>: 폼 데이터를 처리할 웹 서버 응용프로그램의 주소(URL) 지정</li>
+            <li><strong>method</strong>: 데이터를 서버로 전송하는 방식 (<code>GET</code> 또는 <code>POST</code>)</li>
+            <li><strong>name</strong>: 자바스크립트 등에서 폼을 식별하기 위해 사용하는 이름</li>
+            <li><strong>target</strong>: 실행 결과를 출력할 윈도우나 프레임의 이름 지정</li>
+        </ul>
         <pre>
-// 예시 코드 (여기에 줄바꿈과 들여쓰기를 그대로 유지하며 타이핑)
-function helloWorld() {
-    console.log("Hello, Web Programming!");
-}
-</pre>
+&lt;!-- 사용 예시 --&gt;
+&lt;form action="login.jsp" method="POST" name="loginForm"&gt;
+    &lt;!-- 폼 요소들이 위치할 공간 --&gt;
+&lt;/form&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>3. 주요 폼 요소(Elements) 종류</summary>
+    <div class="note-content">
+        <p><code>&lt;form&gt;</code> 태그 내부에 배치되어 실제로 사용자의 데이터를 입력받는 제어 요소들입니다.</p>
+        <ul>
+            <li><code>&lt;input&gt;</code>: 텍스트 입력창, 라디오 버튼, 체크박스 등 속성에 따라 다양한 형태 제공</li>
+            <li><code>&lt;textarea&gt;</code>: 여러 줄의 긴 장문 텍스트를 입력받는 영역</li>
+            <li><code>&lt;select&gt; &amp; &lt;option&gt;</code>: 드롭다운 리스트(콤보박스) 생성</li>
+            <li><code>&lt;button&gt;</code>: 클릭 가능한 버튼 생성</li>
+        </ul>
+    </div>
+</details>
+
+<details> <summary>4. &lt;input type="text / password"&gt;</summary>
+    <div class="note-content">
+        <p>가장 기본적으로 한 줄 단위의 문자열 데이터를 입력받을 때 사용합니다.</p>
+        <ul>
+            <li><code>type="text"</code>: 일반적인 텍스트 문자열 입력 창</li>
+            <li><code>type="password"</code>: 비밀번호용 입력 창 (입력한 글자가 불릿 또는 '*' 문자로 가려짐)</li>
+        </ul>
+        <br>
+        <p><strong>공통 주요 속성</strong></p>
+        <ul>
+            <li><strong>name</strong>: 입력 필드의 이름 (서버 전송 시 Key 역할)</li>
+            <li><strong>value</strong>: 입력 창에 초기값으로 채워놓을 기본 텍스트</li>
+            <li><strong>size</strong>: 입력 창의 화면 너비 지정 (문자 개수 기준)</li>
+            <li><strong>maxlength</strong>: 입력 가능한 최대 글자 수 제한</li>
+        </ul>
+        <pre>
+&lt;label&gt;아이디: &lt;input type="text" name="id" size="15" maxlength="10" value="user01"&gt;&lt;/label&gt;
+&lt;label&gt;암호: &lt;input type="password" name="pw" size="15"&gt;&lt;/label&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>5. 라디오 버튼과 체크박스</summary>
+    <div class="note-content">
+        <ul>
+            <li><strong>라디오 버튼 (type="radio")</strong>: 주어진 항목 중 <strong>단 하나만</strong> 선택해야 할 때 사용</li>
+            <li><strong>체크박스 (type="checkbox")</strong>: 주어진 항목 중 <strong>여러 개를 다중 선택</strong>할 수 있을 때 사용</li>
+        </ul>
+        <div class="info-box">
+            <strong>★ 핵심 개념:</strong> 라디오 버튼은 하나의 그룹 내에서 하나만 선택되어야 하므로, 동일 그룹의 라디오 버튼들은 <strong>반드시 <code>name</code> 속성값이 서로 동일</strong>해야 묶입니다.<br>
+            <strong>★ 선택 팁:</strong> <code>checked</code> 속성을 적어주면 페이지를 처음 열었을 때 기본값으로 선택 상태가 됩니다.
+        </div>
+        <pre>
+&lt;!-- 라디오 버튼 예시 --&gt;
+&lt;input type="radio" name="degree" value="bachelor" checked&gt; 학사
+&lt;input type="radio" name="degree" value="master"&gt; 석사
+
+&lt;!-- 체크박스 예시 --&gt;
+&lt;input type="checkbox" name="skill" value="html" checked&gt; HTML
+&lt;input type="checkbox" name="skill" value="css"&gt; CSS
+        </pre>
+    </div>
+</details>
+
+<details> <summary>6. 콤보박스 / 드롭다운 리스트 (&lt;select&gt;)</summary>
+    <div class="note-content">
+        <p>
+            제한된 공간 안에서 여러 개의 선택 항목을 숨겨두었다가 클릭 시 아래로 리스트를 펼쳐 선택하게 만듭니다.<br>
+            전체 틀은 <code>&lt;select&gt;</code> 태그로 감싸고, 내부 선택 항목은 <code>&lt;option&gt;</code> 태그로 나열합니다.
+        </p>
+        <div class="info-box">
+            기본으로 선택해 두고 싶은 항목에는 <code>&lt;option&gt;</code> 안에 <code>selected</code> 속성을 지정합니다.
+        </div>
+        <pre>
+&lt;select name="major"&gt;
+    &lt;option value="computer" selected&gt;컴퓨터공학&lt;/option&gt;
+    &lt;option value="design"&gt;시각디자인&lt;/option&gt;
+    &lt;option value="business"&gt;경영학&lt;/option&gt;
+&lt;/select>
+        </pre>
+    </div>
+</details>
+
+<details> <summary>7. 멀티라인 텍스트 영역 (&lt;textarea&gt;)</summary>
+    <div class="note-content">
+        <p>
+            게시판 본문, 의견 입력창과 같이 한 줄을 넘어서 <strong>여러 줄의 긴 글을 입력받을 때</strong> 사용합니다.
+        </p>
+        <ul>
+            <li><strong>cols</strong>: 한 줄에 입력할 수 있는 텍스트의 가로 크기(글자 수 단위)</li>
+            <li><strong>rows</strong>: 입력 창에 화면상 노출될 세로 줄 수</li>
+        </ul>
+        <pre>
+&lt;textarea cols="40" rows="4" name="intro"&gt;자기소개를 간단히 작성해 주세요.&lt;/textarea&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>8. 데이터 전송 및 초기화 버튼 (&lt;input type="..."&gt;)</summary>
+    <div class="note-content">
+        <p>폼 영역에 작성된 사용자 데이터를 제어하기 위해 제공되는 버튼 형태의 타입들입니다.</p>
+        <ul>
+            <li><code>type="submit"</code>: 사용자가 작성한 모든 데이터를 <code>&lt;form&gt;</code>의 <code>action</code>에 명시된 서버 주소로 전송합니다.</li>
+            <li><code>type="reset"</code>: 사용자가 폼 내부에 기입하거나 선택했던 내용들을 일괄 초기 상태로 되돌립니다.</li>
+            <li><code>type="button"</code>: 자체적인 전송/초기화 기능은 없으며 주로 자바스크립트 함수를 연동해 커스텀 이벤트를 만들 때 씁니다.</li>
+        </ul>
+        <pre>
+&lt;input type="submit" value="가입하기"&gt;
+&lt;input type="reset" value="다시 쓰기"&gt;
+&lt;input type="button" value="중복 확인"&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>9. 유연한 표현이 가능한 &lt;button&gt; 태그</summary>
+    <div class="note-content">
+        <p>
+            <code>&lt;input type="button"&gt;</code>과 기능적으로 유사하지만, <strong>태그의 열고 닫는 구조</strong>사이에 텍스트뿐만 아니라 이미지(<code>&lt;img&gt;</code>)나 아이콘, 다른 스타일 요소들을 자유롭게 삽입할 수 있어 디자인적 확장성이 뛰어납니다.
+        </p>
+        <ul>
+            <li><code>type="submit"</code> / <code>type="reset"</code> / <code>type="button"</code> 속성을 지정해 목적에 맞춰 사용 가능합니다.</li>
+        </ul>
+        <pre>
+&lt;button type="submit"&gt;
+    &lt;img src="check_icon.png" width="15" height="15" alt=""&gt; 데이터 전송
+&lt;/button&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>10. 폼 요소의 이름표, &lt;label&gt;</summary>
+    <div class="note-content">
+        <p>
+            텍스트 입력란, 체크박스, 라디오 버튼 등의 요소에 <strong>명확한 제목/캡션 명칭을 붙여주는 태그</strong>입니다.<br>
+            레이블을 올바르게 지정하면 화면 리더기가 인식하기 좋을 뿐 아니라, 글씨 영역만 클릭해도 연결된 체크박스나 입력 폼에 자동으로 포커스가 잡혀 UX가 향상됩니다.
+        </p>
+        <p><strong>[방식 1] 감싸기 형태 (Implicit)</strong></p>
+        <pre>
+&lt;label&gt;사용자명: &lt;input type="text" name="username"&gt;&lt;/label&gt;
+        </pre>
+        <p><strong>[방식 2] id와 for 속성 연결 형태 (Explicit)</strong></p>
+        <pre>
+&lt;label for="user-email"&gt;이메일 주소:&lt;/label&gt;
+&lt;input type="text" id="user-email" name="email"&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>11. HTML5 신규 신형 input type 종류</summary>
+    <div class="note-content">
+        <p>HTML5 표준으로 넘어오면서 모바일 환경 대응 및 자체 유효성 검사를 지원하기 위해 새로운 전용 입력 타입들이 다수 추가되었습니다.</p>
+
+        <ul>
+            <li><code>type="color"</code>: 웹 브라우저 자체 내장 색상 선택창(컬러 피커)을 띄웁니다.</li>
+            <li><code>type="date" / "month" / "week" / "time"</code>: 연/월/일 및 시간 단위를 달력 형태로 편리하게 고를 수 있게 합니다.</li>
+            <li><code>type="email"</code>: 전송 시 골뱅이(@)를 포함한 유효한 이메일 형식인지 브라우저가 1차 체크합니다.</li>
+            <li><code>type="url"</code>: <code>http://</code> 등 올바른 웹 사이트 주소 도메인 형태인지 전송 전 검사합니다.</li>
+            <li><code>type="tel"</code>: 전화번호 입력에 최적화되며, 모바일 기기에서 터치 시 숫자 키패드가 배열되도록 유도합니다.</li>
+            <li><code>type="number"</code>: 숫자 데이터만 스핀 버튼(▲, ▼)을 이용해 입력받으며, <code>min</code>, <code>max</code>, <code>step</code> 속성으로 범위를 제어합니다.</li>
+            <li><code>type="range"</code>: 가로 슬라이더 바 컨트롤러를 통해 마우스 드래그로 범위 내 숫자를 직관적으로 조절 및 선택합니다.</li>
+        </ul>
+        <pre>
+&lt;input type="color" name="favcolor"&gt;
+&lt;input type="date" name="birthday"&gt;
+&lt;input type="number" name="quantity" min="1" max="10" step="1"&gt;
+&lt;input type="range" name="volume" min="0" max="100"&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>12. HTML5 폼 고급 제어 속성들</summary>
+    <div class="note-content">
+        <p>복잡한 스크립트 작성 없이도 필수 입력이나 가이드 멘트를 손쉽게 적용 가능한 브라우저 제어용 폼 전용 속성들입니다.</p>
+        <ul>
+            <li><strong>placeholder</strong>: 입력창 내부가 비어있을 때 연한 회색 빛으로 사용자에게 힌트나 작성 예시 멘트를 가이드로 출력합니다. (내용 기재 시 자동 실종)</li>
+            <li><strong>autofocus</strong>: 웹 페이지가 로드되자마자 사용자가 마우스 클릭을 안 해도 해당 입력 창에 커서 포커스를 자동 배치시킵니다.</li>
+            <li><strong>required</strong>: 데이터를 서버로 전송(Submit)하기 전에 이 항목은 반드시 채워져야 하는 필수 기입 조건임을 정의합니다. 누락 시 오류 경고가 뜹니다.</li>
+            <li><strong>readonly</strong>: 읽기 전용 상태로 변환합니다. 수정할 순 없지만 기존 폼 내의 `value` 데이터 자체는 서버로 정상 전송됩니다.</li>
+            <li><strong>disabled</strong>: 아예 해당 요소를 비활성화(먹통 처리) 시키며, 화면 클릭 및 포커싱이 불가능하고 서버로 데이터도 넘어가지 않습니다.</li>
+        </ul>
+        <pre>
+&lt;input type="text" name="search" placeholder="검색어를 입력하세요." autofocus required&gt;
+&lt;input type="text" name="userid" value="fixed_id" readonly&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>13. 폼 요소의 그룹화 (&lt;fieldset&gt;, &lt;legend&gt;)</summary>
+    <div class="note-content">
+        <p>
+            폼 내부에서 <strong>서로 연관된 입력 요소들을 하나로 묶어 구조화</strong>할 때 사용합니다.
+        </p>
+        <ul>
+            <li><code>&lt;fieldset&gt;</code>: 연관된 요소들을 감싸서 시각적으로 깔끔한 외곽선 테두리를 그려줍니다.</li>
+            <li><code>&lt;legend&gt;</code>: <code>&lt;fieldset&gt;</code> 태그 바로 아래에 위치하며, 그룹화된 영역의 <strong>제목(캡션)</strong>을 지정합니다.</li>
+        </ul>
+        <pre>
+&lt;fieldset&gt;
+    &lt;legend&gt;개인 정보 입력&lt;/legend&gt;
+    이름: &lt;input type="text" name="name"&gt;&lt;br&gt;
+    이메일: &lt;input type="email" name="email"&gt;
+&lt;/fieldset&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>14. 자동완성 추천 목록 (&lt;datalist&gt;)</summary>
+    <div class="note-content">
+        <p>
+            텍스트 입력창에 글자를 입력할 때, 사용자가 <strong>미리 정의해 둔 추천 옵션 리스트가 드롭다운 힌트 형태</strong>로 나타나 자동완성을 도와주는 기능입니다.
+        </p>
+        <div class="info-box">
+            <strong>★ 연결 방법:</strong> <code>&lt;input&gt;</code> 태그에 <code>list</code> 속성을 주고, <code>&lt;datalist&gt;</code> 태그의 <code>id</code> 속성 이름을 서로 일치시키면 상호 연동됩니다.
+        </div>
+        <pre>
+&lt;input type="text" name="browser" list="browsers"&gt;
+&lt;datalist id="browsers"&gt;
+    &lt;option value="Chrome"&gt;
+    &lt;option value="Edge"&gt;
+    &lt;option value="Safari"&gt;
+&lt;/datalist&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>15. HTML5 시맨틱 웹(Semantic Web)의 개념</summary>
+    <div class="note-content">
+        <p>
+            <strong>시맨틱 웹:</strong> 웹 문서에 포함된 데이터의 의미를 컴퓨터(브라우저, 검색엔진 로봇 등)가 명확히 해석하고 유기적으로 이해할 수 있도록 구축된 지능형 웹입니다.
+        </p>
+        <div class="info-box">
+            과거 HTML4 버전까지는 무의미한 디자인 레이아웃용 공간 분할 태그(<code>&lt;div&gt;</code>)만 남발되어 검색엔진이 핵심 본문을 찾기 어려웠으나, HTML5부터는 <strong>구조적 의미를 지닌 전용 시맨틱 태그</strong>들이 표준 규격으로 대거 도입되었습니다.
+        </div>
+    </div>
+</details>
+
+<details> <summary>16. 주요 시맨틱 구조 태그 1 (&lt;header&gt;, &lt;nav&gt;, &lt;section&gt;)</summary>
+    <div class="note-content">
+        <p>웹 페이지의 주요 상단 레이아웃과 큰 흐름의 구역을 분할하는 중심 태그들입니다.</p>
+        <ul>
+            <li><code>&lt;header&gt;</code>: 문서나 특정 구역의 <strong>머리말 영역</strong>을 정의하며, 주로 사이트 로고, 대제목, 검색 창 등이 배치됩니다.</li>
+            <li><code>&lt;nav&gt;</code>: 웹 사이트의 주요 메뉴, 링크 바, 목차 등 <strong>네비게이션 링크들의 모음 영역</strong>을 나타냅니다.</li>
+            <li><code>&lt;section&gt;</code>: 본문 내용 중 <strong>서로 밀접한 주제별 구역(단락)</strong>을 논리적으로 분할할 때 쓰입니다. 내부에는 보통 제목 태그(h1~h6)를 포함시키는 편이 좋습니다.</li>
+        </ul>
+    </div>
+</details>
+
+<details> <summary>17. 주요 시맨틱 구조 태그 2 (&lt;article&gt;, &lt;aside&gt;, &lt;footer&gt;)</summary>
+    <div class="note-content">
+        <p>상세 본문 독립 개체와 사이드 영역, 하단 레이아웃을 정의합니다.</p>
+        <ul>
+            <li><code>&lt;article&gt;</code>: 뉴스 기사, 블로그 글, 포럼 게시글처럼 해당 페이지 안에서 <strong>완전히 독립적으로 떼어내어 다른 곳에 배포하거나 재사용할 수 있는 주체적 콘텐츠</strong> 영역을 묶어줍니다.</li>
+            <li><code>&lt;aside&gt;</code>: 주요 본문 흐름의 좌/우측에 위치하는 <strong>사이드바 영역</strong>으로, 광고, 페이지 내 관련 링크 목록, 보조 정보 등을 배치하기 적합합니다.</li>
+            <li><code>&lt;footer&gt;</code>: 웹 페이지 맨 하단의 <strong>꼬리말 영역</strong>으로, 회사 저작권 공지(Copyright), 이용약관 연락처 정보, 사이트 맵 주소 등이 들어갑니다.</li>
+        </ul>
+    </div>
+</details>
+
+<details> <summary>18. 표준 시맨틱 웹 레이아웃 종합 구조 구조화</summary>
+    <div class="note-content">
+        <p>전체적인 시맨틱 요소 배치 방식의 기본 흐름입니다.</p>
+        <pre>
+&lt;body&gt;
+    &lt;header&gt;사이트 로고 및 대제목&lt;/header&gt;
+    &lt;nav&gt;메인 네비게이션 메뉴 바&lt;/nav&gt;
+
+    &lt;section&gt;
+        &lt;h2&gt;오늘의 주요 소식 단락&lt;/h2&gt;
+        &lt;article&gt;기사 본문 내용 1&lt;/article&gt;
+        &lt;article&gt;기사 본문 내용 2&lt;/article&gt;
+    &lt;/section&gt;
+
+    &lt;aside&gt;우측 사이드바 보조 광고 배너&lt;/aside&gt;
+    &lt;footer&gt;Copyright &amp;copy; 2026 All rights reserved.&lt;/footer&gt;
+&lt;/body&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>19. HTML5 멀티미디어 재생 개요</summary>
+    <div class="note-content">
+        <p>
+            기존 웹에서는 동영상이나 음악을 재생하려면 Flash, Windows Media Player 같은 별도의 무겁고 보안에 취약한 플러그인을 반드시 컴퓨터에 다운로드 설치해야만 했습니다.
+        </p>
+        <div class="info-box">
+            HTML5 표준 규격에 도달하면서 플러그인이 완전히 배제되었으며, 이제는 <strong>웹 브라우저가 직접 자체 내장 기능으로 오디오와 비디오 데이터를 파싱 및 가볍게 재생</strong>할 수 있는 브라우저 표준 연동 태그를 공식 지원합니다.
+        </div>
+    </div>
+</details>
+
+<details> <summary>20. 동영상 삽입용 &lt;video&gt; 태그 및 핵심 속성</summary>
+    <div class="note-content">
+        <p>웹 문서에 비디오 미디어 파일을 임베딩하여 직접 재생할 수 있는 창을 만들어 줍니다.</p>
+        <ul>
+            <li><strong>src</strong>: 동영상 파일 소스의 경로 주소(URL) 기입</li>
+            <li><strong>controls</strong>: 화면상에 재생, 일시정지, 볼륨 조절, 전체화면 버튼이 포함된 컨트롤 인터페이스 바를 노출시킵니다.</li>
+            <li><strong>autoplay</strong>: 비디오 파일 로딩이 완료되는 즉시 자동으로 영상 재생을 구동시킵니다.</li>
+            <li><strong>loop</strong>: 영상이 끝까지 재생 완료되면 자동으로 다시 첫 지점으로 돌아가 무한 반복 재생합니다.</li>
+            <li><strong>width / height</strong>: 비디오 플레이어 화면 창의 가로/세로 출력 크기를 조절합니다.</li>
+        </ul>
+        <pre>
+&lt;video src="media/movie.mp4" width="640" height="360" controls autoplay loop&gt;
+    브라우저가 비디오 태그를 지원하지 않을 때 출력될 경고 문구
+&lt;/video&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>21. 오디오 재생용 &lt;audio&gt; 태그</summary>
+    <div class="note-content">
+        <p>웹 문서에 음악 등 오디오 미디어 사운드를 배경음 또는 플레이어 형태로 삽입합니다.</p>
+        <div class="info-box">
+            영상 화면이 따로 없기 때문에 <strong><code>width</code>나 <code>height</code> 같은 해상도 조절 속성은 사용하지 않으며</strong>, <code>src</code>, <code>controls</code>, <code>autoplay</code>, <code>loop</code> 등의 기능 제어 속성 방식은 비디오와 완벽하게 일치합니다.
+        </div>
+        <pre>
+&lt;audio src="media/music.mp3" controls loop&gt;
+    브라우저가 오디오 태그를 지원하지 않습니다.
+&lt;/audio&gt;
+        </pre>
+    </div>
+</details>
+
+<details> <summary>22. 크로스 브라우징 미디어 지원용 &lt;source&gt; 태그</summary>
+    <div class="note-content">
+        <p>
+            각 웹 브라우저(Chrome, Edge, Safari, Firefox 등) 종류나 구형 버전 여부에 따라 지원하고 재생해 줄 수 있는 미디어 전용 확장자 포맷(mp4, webm, ogg 등)이 서로 달라 간혹 일부 브라우저에서 재생이 실패하는 호환성 크래시가 발생할 수 있습니다.
+        </p>
+        <div class="info-box">
+            <strong>★ 해결책:</strong> 메인 태그에 <code>src</code>를 지정하는 대신, 내부에 <code>&lt;source&gt;</code> 태그를 멀티 라인으로 여러 개 나열해 두면 브라우저가 위에서부터 탐색하여 <strong>자신이 읽을 수 있는 포맷의 미디어 파일을 스스로 선택하여 안전하게 재생</strong>합니다.
+        </div>
+        <pre>
+&lt;video controls width="400"&gt;
+    &lt;source src="video.webm" type="video/webm"&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    현재 브라우저는 미디어 재생을 지원하지 않는 브라우저입니다.
+&lt;/video&gt;
+        </pre>
+    </div>
+</details>
+
+</body>
+</html>
